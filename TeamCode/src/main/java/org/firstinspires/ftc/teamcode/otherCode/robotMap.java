@@ -25,6 +25,6 @@ public class robotMap {
     public static String flowerMechServo = "Flower"; //5
 
     //sensors
-
+    public static String intakeSensor = "InSensor";
 
 }

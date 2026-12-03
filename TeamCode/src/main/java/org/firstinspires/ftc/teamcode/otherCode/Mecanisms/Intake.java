@@ -9,14 +9,15 @@ import org.firstinspires.ftc.teamcode.otherCode.utilNextFTCcopy.MiscVar;
 
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.hardware.actuators.NextServo;
+import dev.nextftc.hardware.sensors.NextColorDistanceSensor;
 import dev.nextftc.robot.Mechanism;
-import dev.nextftc.units.Units;
 
 public class Intake implements Mechanism {
     public Intake() {
         intake.setDirection(NextMotor.Direction.REVERSE);
     }
     public final NextMotor intake = new NextMotor(robotMap.intakeMotor);
+    public final NextColorDistanceSensor intakeSensor = new NextColorDistanceSensor(robotMap.intakeSensor, true);
 
 
     public final NextServo flower = new NextServo(robotMap.flowerMechServo);
@@ -41,5 +42,9 @@ public class Intake implements Mechanism {
         } else{
             return Commands.instant(()->flower.setPosition(MiscVar.flowerArmDown));
         }
+    }
+    public boolean isIntakeFull(){
+        intakeSensor.update();
+        return intakeSensor.isWithinDistance(MiscVar.intakeDistance);
     }
 }

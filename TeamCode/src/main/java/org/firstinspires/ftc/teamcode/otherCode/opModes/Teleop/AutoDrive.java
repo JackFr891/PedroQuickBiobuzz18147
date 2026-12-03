@@ -62,6 +62,9 @@ public class AutoDrive extends NextOpMode {
                         .onTrue(bot.shootFull());
         gp1.y()
                         .onTrue(bot.shootSimple());
+        gp1.rightBumper()
+                        .onTrue(bot.intake.flowerArmDeploy(true))
+                .onFalse(bot.intake.flowerArmDeploy(false));
 
         //gamepad 2
         gp2.dpadUp()
@@ -90,6 +93,7 @@ public class AutoDrive extends NextOpMode {
         Follower f = bot.getFollower();
         if (f != null) {
             f.update(); // updates follower, giving us current robot pose
+            bot.fullAiming(f.pose());
         }
         // Calculate range from this loop's updated follower pose before telemetry is sent.
         bot.updateTargetDistance();

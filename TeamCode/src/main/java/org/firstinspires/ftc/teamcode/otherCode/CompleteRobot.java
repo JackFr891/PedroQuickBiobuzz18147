@@ -46,6 +46,7 @@ public class CompleteRobot implements NextRobot {
     public final Intake intake = new Intake();
     public final AngleChange hood = new AngleChange();
 
+
     public void startDrive(Gamepad gamepad){
         DriveCommands.mecanumDrive(
                 drivetrain.frontLeft,
@@ -142,13 +143,13 @@ public class CompleteRobot implements NextRobot {
         if (pose == null) return;
         if (pose.y() > 96) {
             turret.setGoal(MiscVar.leftGoal); //Aims at driver's left goal if the robot is within the back 2 tiles
-            lights.setLight('r', NextRGBIndicator.Color.VIOLET).schedule(); // The color can be changed, just picked random ones
+            //lights.setLight('r', NextRGBIndicator.Color.VIOLET).schedule(); // The color can be changed, just picked random ones
         } else if (pose.y() < 48) {
             turret.setGoal(MiscVar.rightGoal); //Aims at driver's right goal if the robot is within the front 2 tiles
-            lights.setLight('r', NextRGBIndicator.Color.WHITE).schedule(); // The color can be changed, just picked random ones
+            //lights.setLight('r', NextRGBIndicator.Color.WHITE).schedule(); // The color can be changed, just picked random ones
         } else {
             turret.setGoal(MiscVar.midFieldPose); //Aims at center of the field if in the center 2 tiles, makes the transition smoother between sides
-            lights.setLight('r', NextRGBIndicator.Color.RED).schedule(); // The color can be changed, just picked random ones
+            //lights.setLight('r', NextRGBIndicator.Color.RED).schedule(); // The color can be changed, just picked random ones
         }
 
         updateAim(pose);
@@ -225,6 +226,16 @@ public class CompleteRobot implements NextRobot {
     /** Distance from the turret pivot to the target selected by {@link #fullAiming(Pose)}. */
     public static double getTargetDistance() {
         return targetDistance;
+    }
+
+    public void intakeFull(){
+        
+        if (intake.isIntakeFull()){
+            intake.intake(false);
+            lights.setLight('r', NextRGBIndicator.Color.BLUE);
+        } else{
+
+        }
     }
 
     @NonNull

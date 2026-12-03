@@ -11,7 +11,7 @@ public class MiscVar {
     //Holds all fixed values that we want to be able to change using panels outside of PedroPathing
 
     // Keep tunable RPM values primitive so Panels exposes them as editable numeric fields.
-    public static volatile double shootSpeedRPM = 130;
+    public static volatile double shootSpeedRPM = 135;
     public static volatile double flowerShootSpeedRPM = 60;
     public static double shootTimeMs = 1500;
     public static double shootSpeedStep = 5;
@@ -50,6 +50,7 @@ public class MiscVar {
     public static double flowerArmDown = 0;
     public static double hoodMin = 0.0;
     public static double hoodMax = 1.0;
-
+    public static double intakeDistance = 4.0;
+    public static double timeTillIntakeStop = 4.0;
 
 }

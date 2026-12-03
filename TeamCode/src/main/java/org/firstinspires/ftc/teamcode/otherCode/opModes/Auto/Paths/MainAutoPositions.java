@@ -21,8 +21,8 @@ public class MainAutoPositions {
     private final Pose cornerIntakeshoot1Segment2Start = poseFactory.of(47, 118, 180);
     private final Pose cornerIntakeshoot1Segment2End = poseFactory.of(47, 118, 90);
     private final Pose cornerIntakeshoot1Segment3Heading = poseFactory.of(47, 118, 90);
-    private final Pose shoot1LeftFlower = poseFactory.of(48, 126, 90);
-    private final Pose leftFlowerMiddleFlower = poseFactory.of(13, 48, 180);
+    private final Pose shoot1LeftFlower = poseFactory.of(46, 125, 90);
+    private final Pose leftFlowerMiddleFlower = poseFactory.of(13, 46, 180);
     private final Pose leftFlowerMiddleFlowerControl1 = poseFactory.of(50, 100, 0);
     private final Pose leftFlowerMiddleFlowerControl2 = poseFactory.of(3, 115, 0);
     private final Pose leftFlowerMiddleFlowerControl3 = poseFactory.of(59, 44, 0);
@@ -31,7 +31,7 @@ public class MainAutoPositions {
     private final Pose leftFlowerMiddleFlowerSegment2Start = poseFactory.of(14, 47, 90);
     private final Pose leftFlowerMiddleFlowerSegment2End = poseFactory.of(14, 47, 180);
     private final Pose leftFlowerMiddleFlowerSegment3Heading = poseFactory.of(14, 47, 180);
-    private final Pose middleFlowerShoot2 = poseFactory.of(33, 123, 90);
+    private final Pose middleFlowerShoot2 = poseFactory.of(30, 123, 90);
     private final Pose middleFlowerShoot2Control1 = poseFactory.of(37, 45, 0);
     private final Pose toPark = poseFactory.of(10, 118, 90);
 

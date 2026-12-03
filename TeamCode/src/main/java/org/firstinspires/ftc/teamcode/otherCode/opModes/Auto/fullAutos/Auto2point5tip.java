@@ -41,6 +41,7 @@ public class Auto2point5tip extends NextOpMode {
         telemetry.addData("starting Pose", paths.rightStart); // tells driver where to put bot
         telemetry.addLine("Starts on right wall facing our alliance with the back of the bot on the second tile line");
         telemetry.update();
+        bot.hood.hoodUpDistance();
 
     }
     @Override
@@ -50,6 +51,7 @@ public class Auto2point5tip extends NextOpMode {
             bot.getFollower().setPose(paths.rightStart);
         }
         bot.turret.setGoal(MiscVar.rightGoal);
+        bot.intake.flowerArmDeploy(false);
         schedule(completeAuto()); //tells robot to run program underneath
     }
 
@@ -70,25 +72,28 @@ public class Auto2point5tip extends NextOpMode {
         if (follower != null) {
             follower.stop();
         }
+        Commands.instant(()->MiscVar.shootSpeedRPM = 135);
         Commands.instant(()->bot.hood.hoodAngle = 0.44);
     }
 
     public Command completeAuto(){
         return sequential( //Sequential means it goes in order down the list
+                Commands.instant(()->MiscVar.shootSpeedRPM = 137.5),
                 bot.shootFull(),
                 commands.drivePath(paths.startToIntake(),0.3),
-                waitMs(200),
+                Commands.instant(()->MiscVar.shootSpeedRPM = 135),
+                waitMs(600),
                 commands.drivePath(paths.intakeToFirstShoot()), //tells it to run this path first and shoot, goes all the way to being ready 4 2nd shoot
                 bot.intake.flowerArmDeploy(true),
                 Commands.instant(()->bot.hood.hoodAngle = 0.36),
                 bot.shootFull(),
                 commands.drivePath(paths.shoot1LeftFlower()), //once the first path is done, this one runs after
-                waitMs(300),
-                Commands.instant(()->bot.hood.hoodAngle = 0.40),
+                waitMs(400),
+                Commands.instant(()->bot.hood.hoodAngle = 0.38),
                 bot.shootFull(),
                 Commands.instant(()->bot.hood.hoodAngle = 0.44),
                 commands.drivePath(paths.leftFlowerMiddleFlower()),
-                waitMs(400),
+                waitMs(800),
                 commands.drivePath(paths.middleFlowerShoot2()),
                 bot.shootFull(),
                 bot.intake.intake(false),
