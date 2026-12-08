@@ -12,6 +12,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.otherCode.Mecanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.otherCode.Mecanisms.Intake;
@@ -37,6 +38,9 @@ public class CompleteRobot implements NextRobot {
     /** Distance from the turret pivot to the currently selected target, in field units. */
     private static double targetDistance;
     private boolean turretCanReachCalculatedAngle;
+    private ElapsedTime timer = new ElapsedTime();
+    boolean initialBall = false;
+    double oldTime = 0.0;
 
     //Add in all mechanisms that are in robot
     public final Drivetrain drivetrain = new Drivetrain(); //implement other mechanisms the same way
@@ -47,6 +51,10 @@ public class CompleteRobot implements NextRobot {
     public final AngleChange hood = new AngleChange();
 
 
+    public void startTimer() {
+        timer.reset();
+
+    }
     public void startDrive(Gamepad gamepad){
         DriveCommands.mecanumDrive(
                 drivetrain.frontLeft,
@@ -229,12 +237,21 @@ public class CompleteRobot implements NextRobot {
     }
 
     public void intakeFull(){
-        
-        if (intake.isIntakeFull()){
-            intake.intake(false);
-            lights.setLight('r', NextRGBIndicator.Color.BLUE);
-        } else{
 
+        if (intake.isIntakeFull() && !initialBall){
+            initialBall = true;
+        } else if (intake.isIntakeFull() && initialBall) {
+            if (!intake.isIntakeFull()) {
+                oldTime = 0.0;
+                initialBall = false;
+            } else if (oldTime == 0.0) {
+                oldTime = timer.seconds();
+            } else if (timer.seconds()-oldTime >= MiscVar.timeTillIntakeStop){
+                lights.setLight('r', NextRGBIndicator.Color.YELLOW);
+                intake.intake(false);
+            }
+        } else {
+            lights.setLight('r', NextRGBIndicator.Color.BLUE);
         }
     }
 
@@ -245,6 +262,7 @@ public class CompleteRobot implements NextRobot {
     }
     public void standardTelemetry(){ //Calling this function adds this data to the telemetry and writes it to the driver station
         updateTargetDistance();
+        intakeFull();
         Telemetry.log("Flywheel Ready: ", shooter.shooterInRange());
         Follower f = getFollower();
         if (f != null && f.pose() != null) {

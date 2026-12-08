@@ -47,4 +47,5 @@ public class Intake implements Mechanism {
         intakeSensor.update();
         return intakeSensor.isWithinDistance(MiscVar.intakeDistance);
     }
+
 }

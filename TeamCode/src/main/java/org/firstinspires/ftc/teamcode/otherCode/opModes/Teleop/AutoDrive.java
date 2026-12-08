@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.otherCode.opModes.Teleop;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Scheduler;
 
+
 import org.firstinspires.ftc.teamcode.otherCode.CompleteRobot;
 import org.firstinspires.ftc.teamcode.otherCode.utilNextFTCcopy.MiscVar;
 
@@ -43,7 +44,7 @@ public class AutoDrive extends NextOpMode {
 
         bot.startDrive(gamepad1);
 
-
+        bot.startTimer();
         //gamepad 1
         gp1.rightTrigger().isOver(0.3)
                 .toggleOnTrue(bot.intake.intake(true))   //make turn intake on
@@ -81,7 +82,6 @@ public class AutoDrive extends NextOpMode {
                 .onTrue(bot.shootFull()); // When 'a' is pressed, aim and shoot
         gp2.y()
                 .onTrue(bot.shootSimple()); // when 'y' is pressed, just shoot, don't aim
-
 
 
 
