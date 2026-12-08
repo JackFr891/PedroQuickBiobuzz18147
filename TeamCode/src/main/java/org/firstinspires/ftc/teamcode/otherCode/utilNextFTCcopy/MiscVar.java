@@ -50,7 +50,7 @@ public class MiscVar {
     public static double flowerArmDown = 0;
     public static double hoodMin = 0.0;
     public static double hoodMax = 1.0;
-    public static double intakeDistance = 4.0;
-    public static double timeTillIntakeStop = 4.0;
+    public static double intakeDistance = 1.0;
+    public static double timeTillIntakeStop = .5;
 
 }
